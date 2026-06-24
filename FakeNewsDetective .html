@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake News Detective</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f0f4f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:550px;
+    background:#fff;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    color:#0077cc;
+    margin-bottom:10px;
+}
+
+p{
+    color:#555;
+    margin-bottom:20px;
+}
+
+textarea{
+    width:100%;
+    height:180px;
+    padding:12px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#0077cc;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#005fa3;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+#score{
+    margin-top:10px;
+    color:#666;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>📰 Fake News Detective</h1>
+
+<p>Paste any news headline or article below.</p>
+
+<textarea id="news" placeholder="Enter news here..."></textarea>
+
+<button onclick="checkNews()">Check News</button>
+
+<div id="result"></div>
+<div id="score"></div>
+
+</div>
+
+<script>
+
+function checkNews(){
+
+let text=document.getElementById("news").value.toLowerCase().trim();
+
+let result=document.getElementById("result");
+let scoreText=document.getElementById("score");
+
+if(text==""){
+    result.innerHTML="⚠ Please enter some news.";
+    result.style.color="orange";
+    scoreText.innerHTML="";
+    return;
+}
+
+let fakeKeywords=[
+"breaking",
+"shocking",
+"miracle",
+"secret",
+"100% true",
+"share now",
+"forward this",
+"viral",
+"click here",
+"unbelievable",
+"scientists confirm",
+"guaranteed",
+"cure all",
+"hidden truth",
+"urgent",
+"win money",
+"free gift",
+"one week",
+"200%",
+"must share"
+];
+
+let trustedSources=[
+"bbc",
+"reuters",
+"associated press",
+"the hindu",
+"indian express",
+"isro",
+"government",
+"official",
+"ministry",
+"press release"
+];
+
+let fakeScore=0;
+let realScore=0;
+
+for(let i=0;i<fakeKeywords.length;i++){
+    if(text.includes(fakeKeywords[i])){
+        fakeScore++;
+    }
+}
+
+for(let i=0;i<trustedSources.length;i++){
+    if(text.includes(trustedSources[i])){
+        realScore++;
+    }
+}
+
+if(fakeScore>=3){
+    result.innerHTML="❌ Likely Fake News";
+    result.style.color="red";
+}
+else if(realScore>=1 && fakeScore==0){
+    result.innerHTML="✅ Likely Real News";
+    result.style.color="green";
+}
+else{
+    result.innerHTML="⚠ Cannot Determine";
+    result.style.color="#0077cc";
+}
+
+scoreText.innerHTML="Fake Score: "+fakeScore+" | Trust Score: "+realScore;
+
+}
+
+</script>
+
+</body>
+</html>
